@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FEATURES OPTIMIZE APP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Toàn bộ cấu trúc nền tảng giao diện Công Nghệ */
+        :root {
+            --bg-main: #06060c;
+            --bg-card: #0e0e1a;
+            --bg-card-hover: #151526;
+            --border-color: rgba(255, 51, 85, 0.15);
+            --text-primary: #e2e2ec;
+            --text-secondary: #71718a;
+            --color-red: #ff3355;
+            --color-blue: #00bfff;
+            
+            --glow-red: 0 0 12px rgba(255, 51, 85, 0.4);
+            --glow-blue: 0 0 15px rgba(0, 191, 255, 0.6);
+            --glow-red-heavy: 0 0 20px rgba(255, 51, 85, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* KHUNG TIÊU ĐỀ CỐ ĐỊNH (HEADER) */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #090914 80%, rgba(9,9,20,0.9) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 16px;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-avatar {
+            width: 48px;
+            height: 48px;
+            background: #141428;
+            border: 2px solid var(--color-red);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--glow-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-title {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .title-white { color: #ffffff; }
+        .title-red { color: var(--color-red); text-shadow: var(--glow-red); }
+
+/* Thanh đỏ Neon rực rỡ chạy đi lại liên tục */
+        .blinking-bar {
+            margin-top: 6px;
+            height: 4px;
+            border-radius: 2px;
+            background: #1a0005; /* Nền tối phía dưới */
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 4px rgba(255, 51, 85, 0.2);
+        }
+
+        .blinking-bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--color-red), transparent);
+            box-shadow: 0 0 12px var(--color-red), 0 0 4px var(--color-red);
+            animation: neon-scan 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .header-subtitle {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+ @keyframes neon-scan {
+            0% {
+                left: -50%;
+            }
+            50% {
+                left: 100%;
+            }
+            100% {
+                left: -50%;
+            }
+        }
+
+        /* KHUNG NỘI DUNG CUỘN MƯỢT MÀ */
+        .app-content {
+            margin-top: 88px;
+            margin-bottom: 70px;
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        /* Toàn bộ các Page nội dung */
+        .tab-page {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out forwards;
+        }
+
+        .tab-page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* THIẾT KẾ CARD SECTION */
+        .card-section {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .card-title {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            border-left: 3px solid var(--color-red);
+            padding-left: 8px;
+        }
+
+        /* THIẾT KẾ TOGGLE MỚI: TO LỚN, 1 DÒNG 1 TOGGLE */
+        .toggle-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toggle-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 16px 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-item:active {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toggle-label img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: #141428;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Kích thước nút Switch Công Tắc To Hơn & CHUYỂN THÀNH MÀU ĐỎ CHUẨN */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #1c1c30;
+            transition: .3s;
+            border-radius: 34px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #565670;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        /* HIỆU ỨNG KHI BẬT: ĐÃ CHUYỂN TỪ XANH SANG ĐỎ ĐỒNG BỘ */
+        input:checked + .slider {
+            background-color: rgba(255, 51, 85, 0.15);
+            border-color: var(--color-red);
+            box-shadow: inset 0 0 6px rgba(255, 51, 85, 0.3);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+            background-color: var(--color-red);
+            box-shadow: var(--glow-red);
+        }
+
+        /* Khi toggle được bật, đường viền của item cũng rực sáng đỏ */
+        .toggle-item.active-glow {
+            border-color: var(--color-red);
+            box-shadow: 0 0 10px rgba(255, 51, 85, 0.2);
+            background: linear-gradient(90deg, rgba(255, 51, 85, 0.03) 0%, transparent 100%);
+        }
+
+        /* CẤU TRÚC START INJECTOR IN GAME & MENU LỰA CHỌN GIỮA GAME */
+        .injector-section {
+            margin-top: 18px;
+        }
+
+        .btn-start-injector {
+            width: 100%;
+            background: linear-gradient(135deg, #1d070f 0%, #3a0b18 100%);
+            border: 2px solid var(--color-red);
+            color: #ffffff;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: var(--glow-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-start-injector:active {
+            transform: scale(0.97);
+            box-shadow: var(--glow-red-heavy);
+        }
+
+/* MENU PHỦ TOÀN MÀN HÌNH (OVERLAY POPUP) */
+        .game-selector-menu {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(6, 6, 12, 0.95); /* Nền tối mờ che màn hình */
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Khung hộp thoại ở giữa màn hình */
+        .injector-popup-box {
+            background-color: var(--bg-card);
+            border: 2px solid var(--color-red);
+            box-shadow: var(--glow-red-heavy);
+            width: 100%;
+            max-width: 340px;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: popupScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popupScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        /* Nút chọn game */
+        .btn-game-choice {
+            background: #121224;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 16px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-game-choice i {
+            font-size: 16px;
+            color: var(--color-red);
+        }
+
+        /* Khi nút được kích hoạt (Chọn) sẽ chuyển đỏ rực */
+        .btn-game-choice.selected-red {
+            background: var(--color-red) !important;
+            border-color: var(--color-red) !important;
+            box-shadow: var(--glow-red) !important;
+        }
+        .btn-game-choice.selected-red i {
+            color: #ffffff !important;
+        }
+
+        /* Khu vực hiển thị Loading Tiến Trình */
+        .injector-loading-zone {
+            display: none; /* Ẩn mặc định, chỉ hiện khi bắt đầu load */
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .loading-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-red);
+            text-shadow: var(--glow-red);
+            letter-spacing: 1px;
+        }
+
+        .loading-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #141428;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .loading-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--color-red);
+            box-shadow: var(--glow-red);
+            transition: width 0.1s linear;
+        }
+
+        /* THIẾT KẾ CÁC THÔNG TIN DẠNG DÒNG (INFO / SELL) */
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 13px;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-secondary); font-weight: 600; }
+        .info-value { color: var(--text-primary); font-weight: 700; text-align: right; }
+        .info-value.highlight { color: var(--color-blue); text-shadow: 0 0 6px rgba(0,191,255,0.3); }
+        .info-value.warn { color: var(--color-red); }
+
+        /* THIẾT KẾ MỤC NÚT BẤM GẮN LINK (CROWN) */
+        .link-row-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .link-row-item:last-child { border-bottom: none; }
+        .link-row-item:active {
+            padding-left: 4px;
+            color: var(--color-blue);
+        }
+        .link-left-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .link-left-content i {
+            font-size: 16px;
+            color: var(--color-blue);
+            filter: drop-shadow(var(--glow-blue));
+            width: 20px;
+            text-align: center;
+        }
+        .link-row-item .fa-chevron-right {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* THIẾT KẾ VƯƠNG MIỆN XANH CHUẨN GIAO DIỆN GAMING */
+        .crown-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0 25px 0;
+        }
+
+        .crown-radar-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px dashed rgba(0, 191, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle, rgba(0,191,255,0.05) 0%, transparent 70%);
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            animation: rotateRadar 10s linear infinite;
+        }
+
+        .crown-icon {
+            font-size: 38px;
+            color: var(--color-blue);
+            filter: drop-shadow(var(--glow-blue));
+            position: absolute;
+            animation: keepCrownStraight 10s linear infinite;
+        }
+
+        @keyframes rotateRadar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes keepCrownStraight {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        /* Nút Tương Tác Gaming Mục Crown (Đã Thêm Logo/Icon Phía Trước Giống Ảnh) */
+        .btn-crown-action {
+            width: 100%;
+            background: linear-gradient(135deg, #0d1326 0%, #151f3d 100%);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            color: #ffffff;
+            padding: 14px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn-crown-action:last-child { margin-bottom: 0; }
+
+        .btn-crown-action:active {
+            transform: scale(0.99);
+            border-color: var(--color-blue);
+            box-shadow: var(--glow-blue);
+            background: #151f3d;
+        }
+
+        .btn-crown-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-crown-title-group i {
+            color: var(--color-blue);
+            font-size: 15px;
+            filter: drop-shadow(var(--glow-blue));
+            width: 18px;
+            text-align: center;
+        }
+
+        .btn-crown-action .fa-chevron-right {
+            font-size: 12px;
+            color: rgba(0, 191, 255, 0.6);
+        }
+
+        /* Nút Exit Công nghệ */
+        .btn-exit {
+            width: 100%;
+            background: linear-gradient(90deg, #1a0810 0%, #330a15 100%);
+            border: 1px solid var(--color-red);
+            color: #ffffff;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: var(--glow-red);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-exit:active {
+            transform: scale(0.98);
+            background: #550f20;
+        }
+
+        /* THANH ĐIỀU HƯỚNG DƯỚI CÙNG (BOTTOM TABS) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 64px;
+            background-color: #090914;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            width: 20%; height: 100%;
+            transition: all 0.2s;
+            gap: 5px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--color-red);
+            text-shadow: var(--glow-red);
+        }
+
+        .nav-item.active i {
+            transform: translateY(-2px);
+            color: var(--color-red);
+            filter: drop-shadow(var(--glow-red));
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-main">
+            <div class="header-avatar">
+                <img src="https://cdn.phototourl.com/free/2026-06-24-c2f1ba49-19d8-4e1f-8ed3-7f345dc48a95.jpg" alt="Logo"> </div>
+            <div class="header-info">
+                <div class="header-title">
+                    <span class="title-white">FEATURES</span> 
+                    <span class="title-red">OPTIMIZE APP</span>
+                </div>
+                <div class="blinking-bar"></div>
+                <div class="header-subtitle">Version 1.0 - HgHeius X Developer</div>
+            </div>
+        </div>
+    </header>
+
+<main class="app-content">
+
+        <div id="page-home" class="tab-page active">
+            <div class="card-section">
+                <div class="card-title">Hệ Thống Tối Ưu Hóa Game</div>
+                <div class="toggle-list">
+                    <div class="toggle-item" id="item-bypass-lag">
+                        <div style="display:flex;align-items:center;gap:12px;flex:1;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:rgba(255,51,85,.08);display:flex;align-items:center;justify-content:center;">
+                                <i class="fa-solid fa-bolt" style="color:var(--color-red);font-size:18px;"></i>
+                            </div>
+                            <div style="display:flex;flex-direction:column;">
+                                <span style="font-size:14px;font-weight:700;">Bypass Lag</span>
+                                <span style="font-size:11px;color:var(--text-secondary);">
+                                    Giảm lag và tăng độ ổn định khi chơi game
+                                </span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   id="toggle-bypass-lag"
+                                   onchange="toggleStateEffect('item-bypass-lag', this.checked); handleBypassLag(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item" id="item-optimize-fps">
+                        <div style="display:flex;align-items:center;gap:12px;flex:1;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:rgba(0,191,255,.08);display:flex;align-items:center;justify-content:center;">
+                                <i class="fa-solid fa-gauge-high" style="color:var(--color-blue);font-size:18px;"></i>
+                            </div>
+                            <div style="display:flex;flex-direction:column;">
+                                <span style="font-size:14px;font-weight:700;">Optimize FPS</span>
+                                <span style="font-size:11px;color:var(--text-secondary);">
+                                    Tăng FPS và hạn chế tụt khung hình
+                                </span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   id="toggle-optimize-fps"
+                                   onchange="toggleStateEffect('item-optimize-fps', this.checked); handleOptimizeFps(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item" id="item-super-touch">
+                        <div style="display:flex;align-items:center;gap:12px;flex:1;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:rgba(168,85,247,.08);display:flex;align-items:center;justify-content:center;">
+                                <i class="fa-solid fa-hand-pointer" style="color:#a855f7;font-size:18px;"></i>
+                            </div>
+                            <div style="display:flex;flex-direction:column;">
+                                <span style="font-size:14px;font-weight:700;">Super Touch</span>
+                                <span style="font-size:11px;color:var(--text-secondary);">
+                                    Tối ưu cảm ứng siêu mượt và chính xác
+                                </span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   id="toggle-super-touch"
+                                   onchange="toggleStateEffect('item-super-touch', this.checked); handleSuperTouch(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item" id="item-regedit">
+                        <div style="display:flex;align-items:center;gap:12px;flex:1;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:rgba(255,170,0,.08);display:flex;align-items:center;justify-content:center;">
+                                <i class="fa-solid fa-sliders" style="color:#ffaa00;font-size:18px;"></i>
+                            </div>
+                            <div style="display:flex;flex-direction:column;">
+                                <span style="font-size:14px;font-weight:700;">Regedit Active</span>
+                                <span style="font-size:11px;color:var(--text-secondary);">
+                                    Kích hoạt cấu hình tối ưu nâng cao
+                                </span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   id="toggle-regedit"
+                                   onchange="toggleStateEffect('item-regedit', this.checked); handleRegedit(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item" id="item-clear-cache">
+                        <div style="display:flex;align-items:center;gap:12px;flex:1;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:rgba(255,51,85,.08);display:flex;align-items:center;justify-content:center;">
+                                <i class="fa-solid fa-trash-can" style="color:var(--color-red);font-size:18px;"></i>
+                            </div>
+                            <div style="display:flex;flex-direction:column;">
+                                <span style="font-size:14px;font-weight:700;">Clear Cache</span>
+                                <span style="font-size:11px;color:var(--text-secondary);">
+                                    Dọn dẹp bộ nhớ đệm và tăng hiệu suất
+                                </span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   id="toggle-clear-cache"
+                                   onchange="toggleStateEffect('item-clear-cache', this.checked); handleClearCache(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item" id="item-ram-booster">
+                        <div style="display:flex;align-items:center;gap:12px;flex:1;">
+                            <div style="width:42px;height:42px;border-radius:10px;background:rgba(0,191,255,.08);display:flex;align-items:center;justify-content:center;">
+                                <i class="fa-solid fa-memory" style="color:var(--color-blue);font-size:18px;"></i>
+                            </div>
+                            <div style="display:flex;flex-direction:column;">
+                                <span style="font-size:14px;font-weight:700;">RAM Booster</span>
+                                <span style="font-size:11px;color:var(--text-secondary);">
+                                    Giải phóng RAM và tăng tốc thiết bị
+                                </span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   id="toggle-ram-booster"
+                                   onchange="toggleStateEffect('item-ram-booster', this.checked); handleRamBooster(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+<div class="injector-section">
+                <button class="btn-start-injector" onclick="openGameMenu()">
+                    <i class="fa-solid fa-gamepad"></i> START INJECTOR IN GAME
+                </button>
+                
+                <div class="game-selector-menu" id="gameMenu" onclick="closeGameMenuOutside(event)">
+                    <div class="injector-popup-box" id="popupBox">
+                        <div class="popup-title">LỰA CHỌN PHIÊN BẢN</div>
+                        
+                        <button class="btn-game-choice" id="btn-ff-normal" onclick="startLoadingProcess('normal')">
+                            <span><i class="fa-solid fa-fire-flame-curved" style="margin-right: 10px;"></i> Free Fire Thường</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        
+                        <button class="btn-game-choice" id="btn-ff-max" onclick="startLoadingProcess('max')">
+                            <span><i class="fa-solid fa-bolt-lightning" style="margin-right: 10px;"></i> Free Fire MAX</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <div class="injector-loading-zone" id="loadingZone">
+                            <div class="loading-text" id="loadingProgressText">LOADING: 0%</div>
+                            <div class="loading-bar-bg">
+                                <div class="loading-bar-fill" id="loadingBarFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-info" class="tab-page">
+            <div class="card-section">
+                <div class="card-title">Thông Tin Thiết Bị</div>
+                <div class="info-row">
+                    <span class="info-label">iD Device:</span>
+                    <span class="info-value" id="device-id">Đang tải...</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">UDID:</span>
+                    <span class="info-value" id="device-udid">Đang tải...</span>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="card-title">Thông Tin Bản Quyền</div>
+                <div class="info-row">
+                    <span class="info-label">iD Key:</span>
+                    <span class="info-value highlight">Chưa Đăng Nhập</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Hết Hạn Key:</span>
+                    <span class="info-value warn">.../.../... (... Ngày Nữa)</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-crown" class="tab-page">
+            <div class="crown-container">
+                <div class="crown-radar-circle">
+                    <i class="fa-solid fa-crown crown-icon"></i>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="card-title">Điều Hướng Hệ Thống</div>
+                
+                <button class="btn-crown-action" onclick="console.log('Update Clicked')">
+                    <div class="btn-crown-title-group">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Kiểm tra Cập nhật</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <button class="btn-crown-action" onclick="console.log('Support Clicked')">
+                    <div class="btn-crown-title-group">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Liên hệ Hỗ trợ Kênh</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="card-section">
+                <div class="card-title">Liên Kết Cộng Đồng</div>
+                
+                <a href="#" target="_blank" class="link-row-item">
+                    <div class="link-left-content">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>Kênh YouTube Developer</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="#" target="_blank" class="link-row-item">
+                    <div class="link-left-content">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span>Nhóm Telegram Giao Lưu</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="#" target="_blank" class="link-row-item">
+                    <div class="link-left-content">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Trang Chủ Tải Bản Mod</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="card-section">
+                <div class="card-title">Chi Tiết Ứng Dụng</div>
+                <div class="info-row">
+                    <span class="info-label">Tên Ứng Dụng:</span>
+                    <span class="info-value">Features Optimize App</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Phiên Bản:</span>
+                    <span class="info-value highlight">1.0.0</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Owner:</span>
+                    <span class="info-value" style="color: var(--color-red);">HgHeius X Developer</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Game Package:</span>
+                    <span class="info-value">Free Fire & Free Fire Max</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-sell" class="tab-page">
+            <div class="card-section">
+                <div class="card-title">Bảng Giá Kích Hoạt Key</div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-bolt" style="color:#eab308; margin-right:5px;"></i> 1 Ngày</span>
+                    <span class="info-value" style="color: #00e87a;">7.000 VND</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-star" style="color:#3b82f6; margin-right:5px;"></i> 1 Tuần</span>
+                    <span class="info-value" style="color: #00e87a;">40.000 VND</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-fire" style="color:var(--color-red); margin-right:5px;"></i> 1 Tháng</span>
+                    <span class="info-value" style="color: #00e87a;">120.000 VND</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-gem" style="color:#a855f7; margin-right:5px;"></i> Vĩnh Viễn</span>
+                    <span class="info-value" style="color: #ffca28; text-shadow: 0 0 8px rgba(255,202,40,0.4);">350.000 VND</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-settings" class="tab-page">
+            <div class="card-section">
+                <div class="card-title">Hệ Thống & Cấu Hình</div>
+                <button class="btn-exit" onclick="exitApplication()">
+                    <i class="fa-solid fa-power-off"></i> Thoát Ứng Dụng
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="switchTab(event, 'page-home')">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab(event, 'page-info')">
+            <i class="fa-solid fa-microchip"></i>
+            <span>INFO</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab(event, 'page-crown')">
+            <i class="fa-solid fa-crown"></i>
+            <span>APP</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab(event, 'page-sell')">
+            <i class="fa-solid fa-shop"></i>
+            <span>SELL</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab(event, 'page-settings')">
+            <i class="fa-solid fa-gear"></i>
+            <span>SETTINGS</span>
+        </a>
+    </nav>
+
+    <script>
+        /* HIỆU ỨNG VIỀN PHÁT SÁNG CHO TOGGLE KHI ĐƯỢC KÍCH HOẠT */
+        function toggleStateEffect(itemId, isChecked) {
+            const container = document.getElementById(itemId);
+            if(container) {
+                if(isChecked) {
+                    container.classList.add('active-glow');
+                } else {
+                    container.classList.remove('active-glow');
+                }
+            }
+        }
+
+/* MỞ MENU PHỦ MÀN HÌNH */
+        function openGameMenu() {
+            const menu = document.getElementById('gameMenu');
+            if (menu) menu.style.display = 'flex';
+        }
+
+        /* ĐÓNG MENU KHI ẤN RA NGOÀI VÙNG HỘP THOẠI */
+        function closeGameMenuOutside(event) {
+            const popupBox = document.getElementById('popupBox');
+            // Nếu click ra ngoài hộp thoại thì đóng menu (trừ khi đang chạy loading)
+            if (!popupBox.contains(event.target) && !isInjecting) {
+                document.getElementById('gameMenu').style.display = 'none';
+            }
+        }
+
+        /* XỬ LÝ CHẠY TIẾN TRÌNH LOADING 2 GIÂY ĐỂ MỞ GAME */
+        let isInjecting = false; // Biến khóa trạng thái tránh nhấn trùng khi đang load
+
+        function startLoadingProcess(gameType) {
+            if (isInjecting) return; // Nếu đang load thì không cho bấm tiếp
+            isInjecting = true;
+
+            const btnNormal = document.getElementById('btn-ff-normal');
+            const btnMax = document.getElementById('btn-ff-max');
+            const loadingZone = document.getElementById('loadingZone');
+            const progressText = document.getElementById('loadingProgressText');
+            const barFill = document.getElementById('loadingBarFill');
+
+            // 1. Đổi màu nút được chọn sang Đỏ Rực rỡ
+            if (gameType === 'normal') {
+                btnNormal.classList.add('selected-red');
+            } else {
+                btnMax.classList.add('selected-red');
+            }
+
+            // 2. Hiện thanh Loading ẩn dưới lên
+            loadingZone.style.display = 'flex';
+
+            // 3. Tiến hành đếm số từ 0% đến 100% trong thời gian đúng 2 giây (2000ms)
+            let count = 0;
+            const duration = 2000; // Tổng thời gian chạy 2s
+            const intervalTime = 20; // Cập nhật sau mỗi 20ms cho mượt mà
+            const step = 100 / (duration / intervalTime);
+
+            const timer = setInterval(() => {
+                count += step;
+                if (count >= 100) {
+                    count = 100;
+                    clearInterval(timer);
+                    
+                    // Thực thi mở app game ngay khi chạm mốc 100%
+                    executeLaunch(gameType);
+                }
+                
+                // Cập nhật giao diện số và thanh phần trăm
+                progressText.textContent = `LOADING: ${Math.floor(count)}%`;
+                barFill.style.width = `${count}%`;
+            }, intervalTime);
+        }
+
+        /* HÀM GỌI LỆNH SỬ DỤNG URL SCHEME ĐỂ KHỞI CHẠY APP GAME */
+        function executeLaunch(gameType) {
+            let scheme = (gameType === 'normal') ? "com.dts.freefireth://" : "com.dts.freefiremax://";
+            
+            // Kích hoạt Deep Link chuyển hướng hệ điều hành để vào game
+            window.location.href = scheme;
+
+            // Đặt thời gian hồi phục lại trạng thái ban đầu sau khi chuyển hướng xong
+            setTimeout(() => {
+                document.getElementById('gameMenu').style.display = 'none';
+                document.getElementById('loadingZone').style.display = 'none';
+                document.getElementById('btn-ff-normal').classList.remove('selected-red');
+                document.getElementById('btn-ff-max').classList.remove('selected-red');
+                document.getElementById('loadingBarFill').style.width = '0%';
+                isInjecting = false;
+            }, 1000);
+        }
+
+        /* SCRIPT XỬ LÝ SỰ KIỆN TOGGLE TỐI ƯU */
+        function handleBypassLag(isActive) { console.log("Bypass Lag:", isActive ? "ON" : "OFF"); }
+        function handleOptimizeFps(isActive) { console.log("Optimize FPS:", isActive ? "ON" : "OFF"); }
+        function handleSuperTouch(isActive) { console.log("Super Touch:", isActive ? "ON" : "OFF"); }
+        function handleRegedit(isActive) { console.log("Regedit Active:", isActive ? "ON" : "OFF"); }
+        function handleClearCache(isActive) { console.log("Clear Cache:", isActive ? "ON" : "OFF"); }
+        function handleRamBooster(isActive) { console.log("Ram Booster:", isActive ? "ON" : "OFF"); }
+
+        /* HỆ THỐNG ĐIỀU HƯỚNG TABS */
+        function switchTab(event, pageId) {
+            event.preventDefault();
+            const pages = document.querySelectorAll('.tab-page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) targetPage.classList.add('active');
+            
+            let targetNav = event.target;
+            while (targetNav && !targetNav.classList.contains('nav-item')) {
+                targetNav = targetNav.parentElement;
+            }
+            if (targetNav) targetNav.classList.add('active');
+        }
+
+        /* Tạo ngẫu nhiên chuỗi Device ID và UDID giả lập */
+        function generateDeviceIdentifiers() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let devId = 'DEV-';
+            for (let i = 0; i < 8; i++) devId += chars.charAt(Math.floor(Math.random() * chars.length));
+            document.getElementById('device-id').textContent = devId;
+
+            let udid = '';
+            for (let i = 0; i < 24; i++) udid += chars.charAt(Math.floor(Math.random() * chars.length)).toLowerCase();
+            document.getElementById('device-udid').textContent = udid;
+        }
+
+        function exitApplication() {
+            if (confirm("Bạn có chắc chắn muốn đóng ứng dụng không?")) {
+                window.close();
+                if(typeof Shortcuts !== 'undefined' || window.webkit) window.location.href = "close_app://";
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            generateDeviceIdentifiers();
+        });
+    </script>
+</body>
+</html>

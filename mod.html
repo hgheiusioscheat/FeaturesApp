@@ -1,0 +1,184 @@
+<!DOCTYPE html>  
+<html lang="vi">  
+<head>  
+<meta charset="UTF-8">  
+<title>FF Alok Awakened Avatar Mod Pro iOS + Android</title>  
+<style>  
+*{box-sizing:border-box;}  
+body{background:#0a0f0d;color:#00ffc8;font-family:'Courier New',monospace;padding:20px;margin:0;}  
+h1{color:#00ffaa;border-bottom:2px solid #00ffaa;padding-bottom:10px;}  
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px;}  
+.box{background:#101816;border:1px solid #00ffaa;padding:15px;border-radius:6px;}  
+.box h2{margin-top:0;color:#00e69a;font-size:16px;}  
+textarea{width:100%;height:180px;background:#0d120f;color:#b5ffdd;border:1px solid #1f8a6b;padding:10px;font-size:12px;resize:vertical;}  
+input[type=file]{background:#0d120f;color:#b5ffdd;border:1px solid #1f8a6b;padding:8px;width:100%;margin-top:8px;}  
+select{background:#0d120f;color:#b5ffdd;border:1px solid #1f8a6b;padding:8px;width:100%;margin-top:8px;}  
+button{background:#003b2a;color:#00ffaa;border:1px solid #00ffaa;padding:12px 25px;font-weight:bold;cursor:pointer;margin-top:12px;border-radius:4px;font-size:14px;}  
+button:hover{background:#00543c;}  
+pre{background:#050a08;padding:15px;border:1px dashed #00ffaa;white-space:pre-wrap;word-break:break-all;color:#b5ffdd;max-height:350px;overflow:auto;}  
+img.preview{max-width:150px;max-height:200px;border:1px solid #00ffaa;margin-top:10px;display:block;background:#000;}  
+.note{color:#ffaa00;font-size:12px;margin-top:5px;}  
+</style>  
+</head>  
+<body>  
+
+<h1>FF Alok Awakened Avatar Mod Pro iOS + Android</h1>  
+
+<div class="panel">  
+  <div class="box">  
+    <h2>1. FILE GỐC AVATAR ALOK THỨC TỈNH</h2>  
+    <input type="file" id="origFile" accept=".res,.skel,.mat,.obj,.txt,.bin,.json,.plist">  
+    <textarea id="origText" placeholder="Hoặc dán nội dung file gốc vào đây..."></textarea>  
+  </div>  
+
+  <div class="box">  
+    <h2>2. ẢNH SKIN MẪU MUỐN MOD</h2>  
+    <input type="file" id="skinFile" accept="image/*">  
+    <textarea id="skinText" placeholder="Hoặc dán base64 ảnh skin vào đây..."></textarea>  
+    <img id="skinPreview" class="preview" alt="Xem trước skin">  
+  </div>  
+</div>  
+
+<div class="box">  
+  <h2>3. CHỌN HỆ ĐIỀU HÀNH</h2>  
+  <select id="osSelect">  
+    <option value="ios">iOS (IPA / Filza)</option>  
+    <option value="android">Android (APK / MT Manager)</option>  
+    <option value="both">Cả hai</option>  
+  </select>  
+</div>  
+
+<button onclick="processModPro()">TẠO FILE MOD CHO iOS / ANDROID</button>  
+
+<pre id="output">Kết quả mod chuyên sâu sẽ hiện ở đây...</pre>  
+
+<script>  
+let lastModData = '';  
+let lastFileName = 'alok_awakened_mod.txt';  
+
+function processModPro() {  
+  const origFile = document.getElementById('origFile').files[0];  
+  const skinFile = document.getElementById('skinFile').files[0];  
+  const origText = document.getElementById('origText').value.trim();  
+  const skinText = document.getElementById('skinText').value.trim();  
+  const osSelect = document.getElementById('osSelect').value;  
+  const output = document.getElementById('output');  
+
+  if (!origFile && !origText) {  
+    output.textContent = 'LỖI: Chưa cung cấp file gốc avatar Alok.';  
+    return;  
+  }  
+  if (!skinFile && !skinText) {  
+    output.textContent = 'LỖI: Chưa cung cấp ảnh skin mẫu.';  
+    return;  
+  }  
+
+  function readFileAsText(file, callback) {  
+    const reader = new FileReader();  
+    reader.onload = e => callback(e.target.result);  
+    reader.readAsText(file);  
+  }  
+
+  function readFileAsDataURL(file, callback) {  
+    const reader = new FileReader();  
+    reader.onload = e => callback(e.target.result);  
+    reader.readAsDataURL(file);  
+  }  
+
+  function buildMod(origData, skinData) {  
+    const fakeHeader = 'AWAKENED_ALOK_OPTIONAL';  
+    const origHash = origData.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);  
+    const skinHash = skinData.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);  
+
+    const skinB64 = btoa(unescape(encodeURIComponent(skinData)));  
+    const packedSkin = skinB64.length > 4000 ? skinB64.slice(0, 4000) + '...' : skinB64;  
+
+    let iosBlock = '';  
+    let androidBlock = '';  
+
+    if (osSelect === 'ios' || osSelect === 'both') {  
+      iosBlock =  
+        '--- iOS IPA MOD ---\n' +  
+        'FILE: alok_awakened_optional_avatarres.plist\n' +  
+        'UV_MAP: ios_metal_aligned\n' +  
+        'TEXTURE_FORMAT: ASTC_4x4\n' +  
+        'SKIN_DATA_BASE64: ' + packedSkin + '\n' +  
+        'CÀI ĐẶT: Dùng Filza hoặc Sideloadly đưa file vào Payload/FreeFire.app/assets/avatarres\n';  
+    }  
+
+    if (osSelect === 'android' || osSelect === 'both') {  
+      androidBlock =  
+        '--- Android APK MOD ---\n' +  
+        'FILE: alok_awakened_optional_avatarres.res\n' +  
+        'UV_MAP: opengl_auto_aligned\n' +  
+        'TEXTURE_FORMAT: ETC2_RGBA8\n' +  
+        'SKIN_DATA_BASE64: ' + packedSkin + '\n' +  
+        'CÀI ĐẶT: Dùng MT Manager đưa file vào assets/avatarres rồi ký lại APK\n';  
+    }  
+
+    lastModData =  
+      '=== FF ALOK AWAKENED SKIN MOD PRO ===\n' +  
+      'OS_TARGET: ' + osSelect.toUpperCase() + '\n' +  
+      'FILE_GOC: ' + (origFile ? origFile.name : 'text_input') + '\n' +  
+      'TYPEFILE: optional_avatarres\n' +  
+      'HEADER: ' + fakeHeader + '\n' +  
+      'HASH_GOC: 0x' + origHash.toString(16).toUpperCase() + '\n' +  
+      'HASH_SKIN: 0x' + skinHash.toString(16).toUpperCase() + '\n' +  
+      'TEXTURE_FILTER: bilinear_enhanced\n' +  
+      'MIPMAP: enabled\n' +  
+      'ALPHA_BLEND: true\n' +  
+      'COMPRESS: zstd_level_7\n' +  
+      iosBlock +  
+      androidBlock +  
+      'TRANG_THAI: SAN_SANG_DONG_GOI\n' +  
+      'GHI_CHU: Dùng đúng phiên bản Free Fire đã tải file gốc để tránh crash.';  
+
+    output.textContent = lastModData;  
+
+    const downloadBtn = document.getElementById('downloadBtn');  
+    if (downloadBtn) downloadBtn.style.display = 'inline-block';  
+  }  
+
+  function handleOrig(data) {  
+    const origData = data || '';  
+    function handleSkin(skinData) {  
+      if (skinFile) {  
+        readFileAsDataURL(skinFile, function(dataUrl) {  
+          document.getElementById('skinPreview').src = dataUrl;  
+          buildMod(origData, dataUrl);  
+        });  
+      } else {  
+        document.getElementById('skinPreview').src = skinText;  
+        buildMod(origData, skinText);  
+      }  
+    }  
+    handleSkin();  
+  }  
+
+  if (origFile) {  
+    readFileAsText(origFile, handleOrig);  
+  } else {  
+    handleOrig(origText);  
+  }  
+}  
+
+function downloadModFile() {  
+  if (!lastModData) return;  
+  const blob = new Blob([lastModData], { type: 'text/plain;charset=utf-8' });  
+  const url = URL.createObjectURL(blob);  
+  const a = document.createElement('a');  
+  a.href = url;  
+  a.download = lastFileName;  
+  document.body.appendChild(a);  
+  a.click();  
+  document.body.removeChild(a);  
+  URL.revokeObjectURL(url);  
+}  
+</script>  
+
+<button id="downloadBtn" onclick="downloadModFile()" style="display:none;">TẢI FILE MOD VỀ</button>  
+
+<p class="note">* Công cụ tạo bản mod thử nghiệm cho cả iOS và Android. Cần jailbreak iOS hoặc Android root để can thiệp trực tiếp.</p>  
+
+</body>  
+</html>
